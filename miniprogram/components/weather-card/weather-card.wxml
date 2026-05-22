@@ -1,0 +1,57 @@
+<!--components/weather-card/weather-card.wxml-->
+<view class="weather-card">
+  <view class="weather-header">
+    <view class="location">
+      <icon type="location" size="16" color="#6366f1"/>
+      <text>{{location}}</text>
+    </view>
+    <view class="date">{{currentDate}}</view>
+  </view>
+  
+  <view class="weather-body" wx:if="{{weather}}">
+    <view class="weather-main">
+      <view class="temp">{{weather.temp}}°C</view>
+      <view class="weather-info">
+        <text class="desc">{{weather.description}}</text>
+        <text class="feels-like">体感温度: {{weather.feels_like}}°C</text>
+      </view>
+    </view>
+    
+    <view class="weather-details">
+      <view class="detail-item">
+        <icon type="humidity" size="14"/>
+        <text>{{weather.humidity}}%</text>
+      </view>
+      <view class="detail-item">
+        <icon type="wind" size="14"/>
+        <text>{{weather.wind_speed}}m/s</text>
+      </view>
+      <view class="detail-item">
+        <icon type="pressure" size="14"/>
+        <text>{{weather.pressure}}hPa</text>
+      </view>
+    </view>
+    
+    <view class="comfort-index" wx:if="{{weather.comfort_index}}">
+      <text class="comfort-label">舒适度指数</text>
+      <view class="comfort-bar">
+        <view class="comfort-fill" style="width: {{weather.comfort_index}}%"></view>
+      </view>
+      <text class="comfort-value">{{weather.comfort_index}}%</text>
+    </view>
+    
+    <view class="outfit-advice" wx:if="{{weather.outfit_advice && weather.outfit_advice.length > 0}}">
+      <view class="advice-title">穿搭建议</view>
+      <view class="advice-list">
+        <text class="advice-item" wx:for="{{weather.outfit_advice}}" wx:key="*this">
+          • {{item}}
+        </text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="weather-loading" wx:else>
+    <view class="loading-spinner"></view>
+    <text>获取天气中...</text>
+  </view>
+</view>

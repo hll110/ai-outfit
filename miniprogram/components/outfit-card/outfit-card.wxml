@@ -1,0 +1,47 @@
+<!--components/outfit-card/outfit-card.wxml-->
+<view class="outfit-card" bindtap="onTap">
+  <view class="image-wrapper">
+    <image src="{{outfit.generated_image}}" mode="aspectFit" class="outfit-image"/>
+    <view class="rating-badge" wx:if="{{outfit.rating}}">
+      <icon type="star" size="14" color="#fbbf24"/>
+      <text>{{outfit.rating}}</text>
+    </view>
+  </view>
+  
+  <view class="outfit-info">
+    <view class="outfit-header">
+      <text class="outfit-occasion">{{outfit.occasion}}</text>
+      <text class="outfit-style">{{outfit.style}}</text>
+    </view>
+    
+    <view class="outfit-meta">
+      <view class="meta-item">
+        <icon type="location" size="12"/>
+        <text>{{outfit.location}}</text>
+      </view>
+      <view class="meta-item">
+        <icon type="temperature" size="12"/>
+        <text>{{outfit.weather_temp}}°C</text>
+      </view>
+    </view>
+    
+    <view class="outfit-items">
+      <view class="item-preview" wx:for="{{outfit.items}}" wx:key="id">
+        <image src="{{item.image_path}}" mode="aspectFill" class="item-image"/>
+      </view>
+    </view>
+    
+    <view class="outfit-date">
+      <text>{{formatDate(outfit.created_at)}}</text>
+    </view>
+  </view>
+  
+  <view class="outfit-actions" catchtap="onActionTap">
+    <view class="action-btn share-btn" bindtap="shareOutfit" data-id="{{outfit.id}}">
+      <icon type="share" size="18" color="#6366f1"/>
+    </view>
+    <view class="action-btn rate-btn" bindtap="rateOutfit" data-id="{{outfit.id}}">
+      <icon type="star" size="18" color="#fbbf24"/>
+    </view>
+  </view>
+</view>

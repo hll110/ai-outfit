@@ -1,0 +1,139 @@
+/*components/clothing-card/clothing-card.wxss*/
+.clothing-card {
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.clothing-card.favorite {
+  border: 2rpx solid #ef4444;
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 300rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.clothing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favorite-badge {
+  position: absolute;
+  top: 15rpx;
+  left: 15rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wear-count {
+  position: absolute;
+  bottom: 15rpx;
+  right: 15rpx;
+  background: rgba(99, 102, 241, 0.9);
+  color: white;
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+}
+
+.item-info {
+  padding: 20rpx;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1e293b;
+  flex: 1;
+}
+
+.item-color {
+  font-size: 24rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+  background: #f1f5f9;
+}
+
+.item-details {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 10rpx;
+}
+
+.item-brand,
+.item-style {
+  font-size: 24rpx;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+}
+
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.1);
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+}
+
+.item-meta {
+  display: flex;
+  gap: 15rpx;
+}
+
+.item-season,
+.item-material {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.item-actions {
+  position: absolute;
+  top: 15rpx;
+  right: 15rpx;
+  display: flex;
+  gap: 10rpx;
+}
+
+.action-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}

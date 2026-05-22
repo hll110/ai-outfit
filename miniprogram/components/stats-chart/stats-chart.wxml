@@ -1,0 +1,67 @@
+<!--components/stats-chart/stats-chart.wxml-->
+<view class="stats-chart">
+  <view class="chart-header">
+    <text class="chart-title">{{title}}</text>
+    <text class="chart-subtitle" wx:if="{{subtitle}}">{{subtitle}}</text>
+  </view>
+  
+  <view class="chart-content">
+    <!-- 饼图 -->
+    <view class="pie-chart" wx:if="{{type === 'pie'}}">
+      <view class="pie-container">
+        <view class="pie-center">
+          <text class="pie-total">{{total}}</text>
+          <text class="pie-label">{{centerLabel}}</text>
+        </view>
+        <view class="pie-slices">
+          <view class="pie-slice" 
+                wx:for="{{data}}" 
+                wx:key="name"
+                style="--slice-color: {{item.color}}; --slice-percent: {{item.percent}}%;">
+            <text class="slice-label" wx:if="{{item.percent > 10}}">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="pie-legend">
+        <view class="legend-item" wx:for="{{data}}" wx:key="name">
+          <view class="legend-color" style="background: {{item.color}}"></view>
+          <text class="legend-name">{{item.name}}</text>
+          <text class="legend-value">{{item.value}} ({{item.percent}}%)</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 柱状图 -->
+    <view class="bar-chart" wx:if="{{type === 'bar'}}">
+      <view class="bar-container">
+        <view class="bar-item" wx:for="{{data}}" wx:key="name">
+          <view class="bar-fill" style="height: {{item.percent}}%; background: {{item.color}}"></view>
+          <text class="bar-label">{{item.name}}</text>
+          <text class="bar-value">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 进度条 -->
+    <view class="progress-chart" wx:if="{{type === 'progress'}}">
+      <view class="progress-item" wx:for="{{data}}" wx:key="name">
+        <view class="progress-header">
+          <text class="progress-name">{{item.name}}</text>
+          <text class="progress-value">{{item.value}}</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 数字卡片 -->
+    <view class="number-chart" wx:if="{{type === 'number'}}">
+      <view class="number-item" wx:for="{{data}}" wx:key="name">
+        <text class="number-value" style="color: {{item.color}}">{{item.value}}</text>
+        <text class="number-label">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</view>

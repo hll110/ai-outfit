@@ -1,0 +1,42 @@
+<!--components/clothing-card/clothing-card.wxml-->
+<view class="clothing-card {{item.favorite ? 'favorite' : ''}}" bindtap="onTap">
+  <view class="image-wrapper">
+    <image src="{{item.image_path}}" mode="aspectFill" class="clothing-image"/>
+    <view class="favorite-badge" wx:if="{{item.favorite}}">
+      <icon type="heart" size="16" color="#ef4444"/>
+    </view>
+    <view class="wear-count" wx:if="{{item.wear_count > 0}}">
+      <text>{{item.wear_count}}次</text>
+    </view>
+  </view>
+  
+  <view class="item-info">
+    <view class="item-header">
+      <text class="item-name">{{item.subcategory}}</text>
+      <text class="item-color" style="color: {{item.color_hex}}">{{item.color}}</text>
+    </view>
+    
+    <view class="item-details">
+      <text class="item-brand" wx:if="{{item.brand}}">{{item.brand}}</text>
+      <text class="item-style" wx:if="{{item.style}}">{{item.style}}</text>
+    </view>
+    
+    <view class="item-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+      <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    
+    <view class="item-meta">
+      <text class="item-season" wx:if="{{item.season}}">{{item.season}}</text>
+      <text class="item-material" wx:if="{{item.material}}">{{item.material}}</text>
+    </view>
+  </view>
+  
+  <view class="item-actions" catchtap="onActionTap">
+    <view class="action-btn favorite-btn" bindtap="toggleFavorite" data-id="{{item.id}}">
+      <icon type="{{item.favorite ? 'heart' : 'heart-o'}}" size="20" color="{{item.favorite ? '#ef4444' : '#94a3b8'}}"/>
+    </view>
+    <view class="action-btn shopping-btn" wx:if="{{item.shopping_link}}" bindtap="goToShopping" data-url="{{item.shopping_link}}">
+      <icon type="cart" size="20" color="#6366f1"/>
+    </view>
+  </view>
+</view>

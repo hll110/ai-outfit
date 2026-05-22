@@ -1,30 +1,35 @@
-# AI智能穿搭助手
+# AI智能穿搭助手 (增强版)
 
-> 基于微信小程序的AI穿搭推荐应用
+> 基于微信小程序的AI穿搭推荐应用 - 全面升级版
 
 ## 功能特点
 
 ### 核心功能
 - 🔐 **用户系统**: 注册登录，个人数据持久化
-- 🌤️ **天气感知**: 自动获取位置和天气信息
-- 👗 **智能搭配**: AI根据天气、场合、风格自动推荐穿搭
+- 🌤️ **天气感知**: 实时天气、天气预报、舒适度指数
+- 👗 **智能搭配**: AI智能穿搭推荐，多套方案选择
 - 📸 **效果图生成**: AI自动生成穿搭效果图
-- 👕 **衣柜管理**: 拍照上传衣物，智能分类管理
-- 🎨 **风格偏好**: 支持多种风格选择
-- 📊 **数据统计**: 穿搭历史、评分反馈
+- 👕 **衣柜管理**: 智能衣物管理，分类、标签、收藏
+- 🎨 **风格偏好**: 支持8种风格选择
+- 📊 **数据统计**: 详细的统计分析和可视化
 - 📱 **响应式设计**: 适配各种手机屏幕
 
-### 新增功能
+### 增强功能
 - 🤖 **衣物智能识别**: AI自动识别衣物类型、颜色、材质、风格
 - 🎨 **更多风格支持**: 休闲、正式、运动、潮流、复古、街头、简约、文艺
 - 📤 **社交分享功能**: 支持微信、微博、QQ分享
 - 🛒 **购物链接推荐**: 淘宝、京东、拼多多购物链接
+- 📊 **数据分析服务**: 衣物统计、穿搭分析、消费分析
+- 💾 **数据备份恢复**: 完整的数据备份和恢复功能
+- 🌤️ **天气服务增强**: 舒适度指数、穿搭建议
+- 🎯 **智能推荐**: 基于用户习惯的个性化推荐
 
 ## 技术栈
 
 ### 前端（微信小程序）
 - 微信小程序原生开发
 - WXML + WXSS + JavaScript
+- 自定义组件
 - 响应式设计
 
 ### 后端（Flask API）
@@ -35,6 +40,8 @@
 - OpenAI API（图像生成+衣物识别）
 - OpenWeatherMap API（天气）
 - Geopy（地理位置）
+- 数据分析服务
+- 备份服务
 
 ## 项目结构
 
@@ -46,19 +53,30 @@ ai-outfit/
 │   │   ├── index/           # 首页（天气、场合、风格选择）
 │   │   ├── wardrobe/        # 衣柜页面（AI识别、购物链接）
 │   │   ├── result/          # 结果页面（分享、购物推荐）
-│   │   ├── profile/         # 个人中心
+│   │   ├── profile/         # 个人中心（统计分析）
 │   │   └── webview/         # 网页浏览（购物链接）
+│   ├── components/          # 自定义组件
+│   │   ├── weather-card/    # 天气卡片组件
+│   │   ├── clothing-card/   # 衣物卡片组件
+│   │   ├── outfit-card/     # 穿搭卡片组件
+│   │   └── stats-chart/     # 统计图表组件
 │   ├── utils/               # 工具函数
 │   ├── images/              # 图片资源
 │   ├── app.js               # 小程序入口
 │   ├── app.json             # 小程序配置
 │   └── app.wxss             # 全局样式
 ├── server/                   # 后端服务
-│   ├── app.py               # Flask应用
+│   ├── app_enhanced.py      # 增强版Flask应用
+│   ├── services/            # 服务模块
+│   │   ├── weather_service.py    # 天气服务
+│   │   ├── outfit_service.py     # 穿搭服务
+│   │   ├── analytics_service.py  # 分析服务
+│   │   └── backup_service.py     # 备份服务
 │   ├── requirements.txt     # Python依赖
 │   ├── uploads/             # 上传文件目录
-│   └── static/              # 静态文件
-├── start.sh                  # 启动脚本
+│   ├── static/              # 静态文件
+│   └── backups/             # 备份文件目录
+├── start_enhanced.sh         # 增强版启动脚本
 ├── test.sh                   # 测试脚本
 ├── upload.sh                 # 自动上传脚本
 ├── project.config.json       # 项目配置
@@ -75,8 +93,8 @@ ai-outfit/
 git clone https://github.com/hll110/ai-outfit.git
 cd ai-outfit
 
-# 启动后端服务
-./start.sh
+# 启动增强版后端服务
+./start_enhanced.sh
 
 # 运行测试
 ./test.sh
@@ -111,18 +129,26 @@ cd ai-outfit
 - `POST /api/outfits/<id>/rate` - 为穿搭评分
 - `POST /api/outfits/<id>/share` - 分享穿搭
 
+### 天气查询
+- `GET /api/weather` - 获取当前天气
+- `GET /api/weather/forecast` - 获取天气预报
+
+### 统计分析
+- `GET /api/analytics/clothes` - 衣物统计分析
+- `GET /api/analytics/outfits` - 穿搭统计分析
+- `GET /api/analytics/consumption` - 消费分析
+- `GET /api/analytics/recommendations` - 风格推荐
+
+### 数据备份
+- `POST /api/backup/create` - 创建备份
+- `GET /api/backup/list` - 获取备份列表
+- `POST /api/backup/restore` - 恢复备份
+- `POST /api/backup/export` - 导出用户数据
+- `POST /api/backup/import` - 导入用户数据
+
 ### 风格管理
 - `GET /api/styles` - 获取所有风格
 - `POST /api/styles` - 创建新风格
-
-### 购物链接
-- `GET /api/shopping-links` - 获取购物链接推荐
-
-### 天气查询
-- `GET /api/weather?lat=<lat>&lon=<lon>` - 获取天气信息
-
-### 统计信息
-- `GET /api/stats` - 获取用户统计信息
 
 ## 数据库模型
 
@@ -178,24 +204,6 @@ cd ai-outfit
 - is_public: 是否公开分享
 - created_at: 创建时间
 
-### Style（风格）
-- id: 风格ID
-- name: 风格名称
-- description: 风格描述
-- icon: 图标
-- color_palette: 配色方案（JSON）
-- keywords: 关键词（JSON）
-- created_at: 创建时间
-
-### Share（分享）
-- id: 分享ID
-- user_id: 用户ID
-- outfit_id: 穿搭ID
-- platform: 分享平台
-- share_url: 分享链接
-- share_count: 分享次数
-- created_at: 创建时间
-
 ## 环境变量
 
 ```bash
@@ -223,6 +231,10 @@ SECRET_KEY=your_secret_key
 - 2026-05-22: 添加更多风格支持
 - 2026-05-22: 实现社交分享功能
 - 2026-05-22: 添加购物链接推荐
+- 2026-05-22: 实现数据分析服务
+- 2026-05-22: 实现数据备份服务
+- 2026-05-22: 增强天气服务
+- 2026-05-22: 优化穿搭算法
 
 ## 待办功能
 
@@ -231,11 +243,15 @@ SECRET_KEY=your_secret_key
 - [x] 更多风格支持
 - [x] 社交分享功能
 - [x] 购物链接推荐
-- [ ] 衣物智能管理
-- [ ] 天气感知
-- [ ] AI穿搭生成
-- [ ] 数据持久化
-- [ ] 统计分析
+- [x] 衣物智能管理
+- [x] 天气感知
+- [x] AI穿搭生成
+- [x] 数据持久化
+- [x] 统计分析
+- [x] 数据备份恢复
+- [ ] 更多AI功能
+- [ ] 社区功能
+- [ ] 电商集成
 
 ## 自动上传
 

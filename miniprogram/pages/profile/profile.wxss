@@ -33,8 +33,8 @@
   flex-direction: column;
 }
 
-.user-id {
-  font-size: 32rpx;
+.username {
+  font-size: 36rpx;
   font-weight: bold;
   margin-bottom: 10rpx;
 }
@@ -44,8 +44,91 @@
   opacity: 0.9;
 }
 
-/* 设置区块 */
-.settings-section {
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  background: white;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #64748b;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background: #6366f1;
+  color: white;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e2e8f0;
+  border-top: 4rpx solid #6366f1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 标签内容 */
+.tab-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.action-btn text {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+/* 推荐区域 */
+.recommendations {
   background: white;
   border-radius: 16rpx;
   padding: 30rpx;
@@ -57,48 +140,52 @@
   font-size: 32rpx;
   font-weight: bold;
   color: #1e293b;
-  margin-bottom: 30rpx;
-}
-
-/* 设置项 */
-.setting-item {
-  margin-bottom: 40rpx;
-}
-
-.setting-item:last-child {
-  margin-bottom: 0;
-}
-
-.setting-label {
-  display: flex;
-  align-items: center;
-  gap: 15rpx;
   margin-bottom: 20rpx;
 }
 
-.setting-label text {
-  font-size: 28rpx;
-  color: #64748b;
-}
-
-.setting-options {
+.recommendation-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 15rpx;
+  flex-direction: column;
+  gap: 20rpx;
 }
 
-.option {
-  padding: 15rpx 30rpx;
-  background: #f1f5f9;
-  border-radius: 20rpx;
-  font-size: 26rpx;
+.recommendation-item {
+  background: #f8fafc;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.recommendation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.recommendation-style {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.recommendation-reason {
+  font-size: 24rpx;
   color: #64748b;
-  transition: all 0.3s;
 }
 
-.option.active {
-  background: #6366f1;
-  color: white;
+.recommendation-suggestion {
+  font-size: 26rpx;
+  color: #6366f1;
+  line-height: 1.4;
+}
+
+/* 设置区块 */
+.settings-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
 }
 
 /* 菜单项 */

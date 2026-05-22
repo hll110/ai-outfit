@@ -1,0 +1,153 @@
+/*components/weather-card/weather-card.wxss*/
+.weather-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  color: white;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(99, 102, 241, 0.3);
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 28rpx;
+}
+
+.date {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.weather-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+}
+
+.temp {
+  font-size: 72rpx;
+  font-weight: bold;
+  margin-right: 30rpx;
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.desc {
+  font-size: 36rpx;
+  margin-bottom: 10rpx;
+}
+
+.feels-like {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12rpx;
+  padding: 15rpx;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+}
+
+.comfort-index {
+  margin-top: 10rpx;
+}
+
+.comfort-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.comfort-bar {
+  height: 8rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.comfort-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.comfort-value {
+  font-size: 24rpx;
+  text-align: right;
+}
+
+.outfit-advice {
+  margin-top: 15rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12rpx;
+  padding: 15rpx;
+}
+
+.advice-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.advice-item {
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.weather-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.loading-spinner {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  border-top: 4rpx solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

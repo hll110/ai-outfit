@@ -1,0 +1,235 @@
+/*components/stats-chart/stats-chart.wxss*/
+.stats-chart {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.chart-header {
+  margin-bottom: 30rpx;
+}
+
+.chart-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1e293b;
+  display: block;
+}
+
+.chart-subtitle {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.chart-content {
+  min-height: 200rpx;
+}
+
+/* 饼图样式 */
+.pie-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.pie-container {
+  position: relative;
+  width: 300rpx;
+  height: 300rpx;
+  margin: 0 auto;
+}
+
+.pie-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.pie-total {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1e293b;
+  display: block;
+}
+
+.pie-label {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.pie-slices {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--slice-color) 0deg,
+    var(--slice-color) calc(var(--slice-percent) * 3.6deg),
+    transparent calc(var(--slice-percent) * 3.6deg)
+  );
+  position: relative;
+}
+
+.pie-slice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slice-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20rpx;
+  color: white;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.5);
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.legend-color {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+}
+
+.legend-name {
+  font-size: 26rpx;
+  color: #1e293b;
+  flex: 1;
+}
+
+.legend-value {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+/* 柱状图样式 */
+.bar-chart {
+  padding: 20rpx 0;
+}
+
+.bar-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 300rpx;
+  gap: 10rpx;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+}
+
+.bar-fill {
+  width: 100%;
+  max-width: 60rpx;
+  border-radius: 8rpx 8rpx 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-label {
+  font-size: 22rpx;
+  color: #64748b;
+  margin-top: 10rpx;
+  text-align: center;
+}
+
+.bar-value {
+  font-size: 20rpx;
+  color: #1e293b;
+  font-weight: bold;
+  margin-top: 5rpx;
+}
+
+/* 进度条样式 */
+.progress-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-name {
+  font-size: 26rpx;
+  color: #1e293b;
+}
+
+.progress-value {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #f1f5f9;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* 数字卡片样式 */
+.number-chart {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.number-item {
+  background: #f8fafc;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.number-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.number-label {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-top: 10rpx;
+  display: block;
+}

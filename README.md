@@ -4,11 +4,13 @@
 
 ## 功能特点
 
+- 🔐 **用户系统**: 注册登录，个人数据持久化
 - 🌤️ **天气感知**: 自动获取位置和天气信息
-- 👗 **智能搭配**: AI根据天气、风格、衣物自动推荐穿搭
+- 👗 **智能搭配**: AI根据天气、场合、风格自动推荐穿搭
 - 📸 **效果图生成**: AI自动生成穿搭效果图
 - 👕 **衣柜管理**: 拍照上传衣物，智能分类管理
 - 🎨 **风格偏好**: 支持多种风格选择
+- 📊 **数据统计**: 穿搭历史、评分反馈
 - 📱 **响应式设计**: 适配各种手机屏幕
 
 ## 技术栈
@@ -20,7 +22,9 @@
 
 ### 后端（Flask API）
 - Python Flask
+- SQLAlchemy ORM
 - SQLite数据库
+- JWT认证
 - OpenAI API（图像生成）
 - OpenWeatherMap API（天气）
 - Geopy（地理位置）
@@ -31,6 +35,7 @@
 ai-outfit/
 ├── miniprogram/              # 小程序前端
 │   ├── pages/
+│   │   ├── login/           # 登录注册
 │   │   ├── index/           # 首页
 │   │   ├── wardrobe/        # 衣柜页面
 │   │   ├── result/          # 结果页面
@@ -45,6 +50,8 @@ ai-outfit/
 │   ├── requirements.txt     # Python依赖
 │   ├── uploads/             # 上传文件目录
 │   └── static/              # 静态文件
+├── start.sh                  # 启动脚本
+├── upload.sh                 # 自动上传脚本
 ├── project.config.json       # 项目配置
 ├── package.json              # 项目信息
 └── README.md                 # 项目说明
@@ -55,21 +62,12 @@ ai-outfit/
 ### 1. 后端服务
 
 ```bash
-cd server
+# 克隆项目
+git clone https://github.com/hll110/ai-outfit.git
+cd ai-outfit
 
-# 创建虚拟环境
-python3 -m venv venv
-source venv/bin/activate
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 配置环境变量
-export OPENWEATHER_API_KEY=your_api_key
-export OPENAI_API_KEY=your_api_key
-
-# 启动服务
-python3 app.py
+# 启动后端服务
+./start.sh
 ```
 
 ### 2. 小程序开发
@@ -83,27 +81,39 @@ python3 app.py
 
 ## API接口
 
-### 用户相关
-- `POST /api/user` - 创建/更新用户
-- `GET /api/user/<user_id>` - 获取用户信息
+### 用户认证
+- `POST /api/auth/register` - 用户注册
+- `POST /api/auth/login` - 用户登录
+- `GET /api/auth/profile` - 获取用户资料
+- `PUT /api/auth/profile` - 更新用户资料
 
 ### 衣物管理
 - `POST /api/clothes` - 上传衣物图片
-- `GET /api/clothes/<user_id>` - 获取用户衣物列表
+- `GET /api/clothes` - 获取用户衣物列表
+- `PUT /api/clothes/<id>` - 更新衣物信息
+- `DELETE /api/clothes/<id>` - 删除衣物
+
+### 穿搭生成
+- `POST /api/generate_outfit` - 生成穿搭建议
+- `GET /api/outfits` - 获取穿搭历史
+- `POST /api/outfits/<id>/rate` - 为穿搭评分
 
 ### 天气查询
 - `GET /api/weather?lat=<lat>&lon=<lon>` - 获取天气信息
 
-### 穿搭生成
-- `POST /api/generate_outfit` - 生成穿搭建议
-- `GET /api/outfits/<user_id>` - 获取穿搭历史
+### 统计信息
+- `GET /api/stats` - 获取用户统计信息
 
 ## 数据库模型
 
 ### User（用户）
 - id: 用户ID
+- username: 用户名
+- email: 邮箱
+- password_hash: 密码哈希
 - gender: 性别
 - style_preference: 风格偏好
+- avatar: 头像
 - created_at: 创建时间
 
 ### ClothingItem（衣物）
@@ -113,8 +123,11 @@ python3 app.py
 - subcategory: 子类别
 - color: 颜色
 - style: 风格
+- brand: 品牌
+- season: 季节
 - image_path: 图片路径
 - tags: 标签（JSON）
+- favorite: 收藏
 - created_at: 创建时间
 
 ### Outfit（穿搭）
@@ -122,10 +135,15 @@ python3 app.py
 - user_id: 用户ID
 - weather_temp: 温度
 - weather_desc: 天气描述
+- weather_humidity: 湿度
+- weather_wind: 风速
 - location: 位置
+- occasion: 场合
 - items: 衣物ID列表（JSON）
 - ai_suggestion: AI建议
 - generated_image: 生成图片路径
+- rating: 评分
+- feedback: 反馈
 - created_at: 创建时间
 
 ## 环境变量
@@ -139,6 +157,9 @@ OPENAI_API_KEY=your_openai_api_key
 
 # 数据库
 DATABASE_URL=sqlite:///outfit.db
+
+# JWT密钥
+SECRET_KEY=your_secret_key
 ```
 
 ## 开发日志
@@ -146,15 +167,32 @@ DATABASE_URL=sqlite:///outfit.db
 - 2026-05-22: 项目初始化，完成基础框架
 - 2026-05-22: 完成小程序前端页面
 - 2026-05-22: 完成后端API开发
+- 2026-05-22: 添加用户认证功能
+- 2026-05-22: 添加数据持久化
 
 ## 待办功能
 
-- [ ] 用户登录注册
+- [x] 用户登录注册
+- [x] 衣物智能管理
+- [x] 天气感知
+- [x] AI穿搭生成
+- [x] 数据持久化
 - [ ] 衣物智能识别
 - [ ] 更多风格支持
-- [ ] 穿搭历史记录
 - [ ] 社交分享功能
 - [ ] 购物链接推荐
+
+## 自动上传
+
+```bash
+# 使用自动上传脚本
+./upload.sh "提交信息"
+
+# 或者手动上传
+git add .
+git commit -m "提交信息"
+git push origin master
+```
 
 ## 许可证
 

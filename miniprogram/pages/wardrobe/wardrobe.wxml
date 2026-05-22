@@ -1,0 +1,129 @@
+<!--pages/wardrobe/wardrobe.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">我的衣柜</text>
+    <text class="subtitle">管理您的衣物，让AI为您搭配</text>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view scroll-x class="category-scroll">
+    <view class="category-list">
+      <view class="category-item {{selectedCategory === item.id ? 'active' : ''}}" 
+            wx:for="{{categories}}" 
+            wx:key="id"
+            data-category="{{item.id}}"
+            bindtap="selectCategory">
+        <text class="icon">{{item.icon}}</text>
+        <text class="name">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="showUpload">
+    <icon type="add" size="24" color="#fff"/>
+    <text>添加衣物</text>
+  </view>
+
+  <!-- 衣物列表 -->
+  <view class="clothes-grid">
+    <view class="clothing-item" 
+          wx:for="{{clothes}}" 
+          wx:key="id"
+          wx:if="{{item.category === selectedCategory}}">
+      <view class="image-wrapper" bindtap="previewImage" data-url="{{item.image_path}}">
+        <image src="{{item.image_path}}" mode="aspectFill" class="clothing-image"/>
+      </view>
+      <view class="item-info">
+        <text class="item-name">{{item.subcategory}}</text>
+        <text class="item-color">{{item.color}}</text>
+      </view>
+      <view class="item-actions">
+        <icon type="delete" size="20" color="#ef4444" bindtap="deleteClothing" data-id="{{item.id}}"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{clothes.length === 0}}">
+    <icon type="clothes" size="60" color="#94a3b8"/>
+    <text class="empty-text">衣柜空空如也</text>
+    <text class="empty-hint">点击上方按钮添加衣物</text>
+  </view>
+
+  <!-- 上传弹窗 -->
+  <view class="modal" wx:if="{{showUploadModal}}">
+    <view class="modal-mask" bindtap="hideUpload"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">添加衣物</text>
+        <icon type="close" size="20" bindtap="hideUpload"/>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 选择图片 -->
+        <view class="upload-area" bindtap="chooseImage">
+          <icon type="camera" size="40" color="#6366f1"/>
+          <text class="upload-text">点击拍照或选择图片</text>
+        </view>
+        
+        <!-- 表单 -->
+        <view class="form-group">
+          <text class="label">类别</text>
+          <picker mode="selector" range="{{categories}}" range-key="name" 
+                  value="{{uploadForm.category}}" bindchange="updateFormField" data-field="category">
+            <view class="picker">
+              {{categories[uploadForm.category].name || '选择类别'}}
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-group">
+          <text class="label">名称</text>
+          <input type="text" placeholder="例如：白色T恤" 
+                 value="{{uploadForm.subcategory}}" 
+                 bindinput="updateFormField" 
+                 data-field="subcategory"/>
+        </view>
+        
+        <view class="form-group">
+          <text class="label">颜色</text>
+          <input type="text" placeholder="例如：白色" 
+                 value="{{uploadForm.color}}" 
+                 bindinput="updateFormField" 
+                 data-field="color"/>
+        </view>
+        
+        <view class="form-group">
+          <text class="label">风格</text>
+          <view class="style-tags">
+            <text class="tag {{uploadForm.style === '休闲' ? 'active' : ''}}" 
+                  bindtap="updateFormField" 
+                  data-field="style" 
+                  data-value="休闲">休闲</text>
+            <text class="tag {{uploadForm.style === '正式' ? 'active' : ''}}" 
+                  bindtap="updateFormField" 
+                  data-field="style" 
+                  data-value="正式">正式</text>
+            <text class="tag {{uploadForm.style === '运动' ? 'active' : ''}}" 
+                  bindtap="updateFormField" 
+                  data-field="style" 
+                  data-value="运动">运动</text>
+            <text class="tag {{uploadForm.style === '潮流' ? 'active' : ''}}" 
+                  bindtap="updateFormField" 
+                  data-field="style" 
+                  data-value="潮流">潮流</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideUpload">取消</button>
+        <button class="confirm-btn" bindtap="chooseImage" disabled="{{isUploading}}">
+          {{isUploading ? '上传中...' : '上传图片'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

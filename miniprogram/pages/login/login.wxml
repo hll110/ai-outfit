@@ -1,0 +1,113 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo">
+      <icon type="clothes" size="60" color="#6366f1"/>
+    </view>
+    <text class="app-name">AI穿搭助手</text>
+    <text class="app-desc">智能穿搭，从这里开始</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <!-- 登录/注册切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{isLogin ? 'active' : ''}}" bindtap="switchMode">
+        <text>登录</text>
+      </view>
+      <view class="tab-item {{!isLogin ? 'active' : ''}}" bindtap="switchMode">
+        <text>注册</text>
+      </view>
+    </view>
+
+    <!-- 错误提示 -->
+    <view class="error-tip" wx:if="{{errorMessage}}">
+      <icon type="warn" size="16" color="#ef4444"/>
+      <text>{{errorMessage}}</text>
+    </view>
+
+    <!-- 用户名 -->
+    <view class="input-group">
+      <icon type="user" size="20" color="#6366f1"/>
+      <input type="text" 
+             placeholder="请输入用户名" 
+             value="{{username}}"
+             bindinput="inputUsername"
+             placeholder-class="placeholder"/>
+    </view>
+
+    <!-- 邮箱（注册时显示） -->
+    <view class="input-group" wx:if="{{!isLogin}}">
+      <icon type="email" size="20" color="#6366f1"/>
+      <input type="text" 
+             placeholder="请输入邮箱" 
+             value="{{email}}"
+             bindinput="inputEmail"
+             placeholder-class="placeholder"/>
+    </view>
+
+    <!-- 密码 -->
+    <view class="input-group">
+      <icon type="password" size="20" color="#6366f1"/>
+      <input type="password" 
+             placeholder="请输入密码" 
+             value="{{password}}"
+             bindinput="inputPassword"
+             placeholder-class="placeholder"/>
+    </view>
+
+    <!-- 性别选择（注册时显示） -->
+    <view class="form-group" wx:if="{{!isLogin}}">
+      <text class="label">性别</text>
+      <view class="gender-options">
+        <view class="gender-item {{gender === 'male' ? 'active' : ''}}" 
+              data-gender="male" bindtap="selectGender">
+          <text>男生</text>
+        </view>
+        <view class="gender-item {{gender === 'female' ? 'active' : ''}}" 
+              data-gender="female" bindtap="selectGender">
+          <text>女生</text>
+        </view>
+        <view class="gender-item {{gender === 'other' ? 'active' : ''}}" 
+              data-gender="other" bindtap="selectGender">
+          <text>其他</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 风格偏好（注册时显示） -->
+    <view class="form-group" wx:if="{{!isLogin}}">
+      <text class="label">风格偏好</text>
+      <view class="style-options">
+        <view class="style-item {{stylePreference === '休闲' ? 'active' : ''}}" 
+              data-style="休闲" bindtap="selectStyle">
+          <text>休闲</text>
+        </view>
+        <view class="style-item {{stylePreference === '正式' ? 'active' : ''}}" 
+              data-style="正式" bindtap="selectStyle">
+          <text>正式</text>
+        </view>
+        <view class="style-item {{stylePreference === '运动' ? 'active' : ''}}" 
+              data-style="运动" bindtap="selectStyle">
+          <text>运动</text>
+        </view>
+        <view class="style-item {{stylePreference === '潮流' ? 'active' : ''}}" 
+              data-style="潮流" bindtap="selectStyle">
+          <text>潮流</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="submit" disabled="{{isLoading}}">
+      <text wx:if="{{!isLoading}}">{{isLogin ? '登录' : '注册'}}</text>
+      <text wx:else>处理中...</text>
+    </button>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer">
+    <text>登录即表示同意《用户协议》和《隐私政策》</text>
+  </view>
+</view>

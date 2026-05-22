@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+pip-selfcheck.json
+
+# 数据库和密钥
+server/outfit.db
+server/uploads/*
+!server/uploads/.gitkeep
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 日志
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 微信开发者工具
+miniprogram/miniprogram_npm/
+miniprogram/node_modules/
+
+# 依赖
+node_modules/
+package-lock.json

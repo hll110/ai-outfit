@@ -1,0 +1,81 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">AI正在为您搭配...</text>
+  </view>
+
+  <!-- 结果内容 -->
+  <view class="result-content" wx:else>
+    <!-- 生成的图片 -->
+    <view class="image-section">
+      <image src="{{outfit.generated_image}}" mode="aspectFit" class="outfit-image"/>
+      <view class="image-actions">
+        <view class="action-btn" bindtap="saveImage">
+          <icon type="download" size="20" color="#6366f1"/>
+          <text>保存图片</text>
+        </view>
+        <view class="action-btn" bindtap="shareOutfit">
+          <icon type="share" size="20" color="#6366f1"/>
+          <text>分享</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 天气信息 -->
+    <view class="weather-section">
+      <view class="weather-card">
+        <view class="weather-icon">
+          <icon type="weather" size="30" color="#6366f1"/>
+        </view>
+        <view class="weather-info">
+          <text class="temp">{{outfit.weather_temp}}°C</text>
+          <text class="desc">{{outfit.weather_desc}}</text>
+        </view>
+        <view class="location">
+          <icon type="location" size="16" color="#64748b"/>
+          <text>{{outfit.location}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 搭配单品 -->
+    <view class="items-section">
+      <view class="section-title">搭配单品</view>
+      <view class="items-list">
+        <view class="item-card" wx:for="{{outfit.selected_items}}" wx:key="category">
+          <view class="item-icon">
+            <text wx:if="{{item.category === 'top'}}">👕</text>
+            <text wx:elif="{{item.category === 'bottom'}}">👖</text>
+            <text wx:elif="{{item.category === 'shoes'}}">👟</text>
+            <text wx:else>🧢</text>
+          </view>
+          <view class="item-info">
+            <text class="item-name">{{item.subcategory}}</text>
+            <text class="item-color">{{item.color}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI建议 -->
+    <view class="suggestion-section">
+      <view class="section-title">AI搭配建议</view>
+      <view class="suggestion-card">
+        <text class="suggestion-text">{{outfit.ai_suggestion}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="regenerate-btn" bindtap="regenerate">
+        <icon type="refresh" size="20" color="#fff"/>
+        <text>重新生成</text>
+      </button>
+      <button class="back-btn" bindtap="goBack">
+        <text>返回首页</text>
+      </button>
+    </view>
+  </view>
+</view>

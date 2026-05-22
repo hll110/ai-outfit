@@ -1,0 +1,37 @@
+{
+  "pack": "package.json",
+  "name": "ai-outfit",
+  "version": "1.0.0",
+  "description": "AI智能穿搭助手微信小程序",
+  "author": "AI Outfit Team",
+  "license": "MIT",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": false,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "appid": "wxxxxxxxxxxx",
+  "projectname": "ai-outfit",
+  "condition": {}
+}

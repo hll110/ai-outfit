@@ -1,0 +1,92 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="avatar">
+      <icon type="user" size="60" color="#6366f1"/>
+    </view>
+    <view class="user-info">
+      <text class="user-id">ID: {{userId}}</text>
+      <text class="user-stats">{{clothesCount}}件衣物 | {{outfitsCount}}套搭配</text>
+    </view>
+  </view>
+
+  <!-- 设置区块 -->
+  <view class="settings-section">
+    <view class="section-title">个人设置</view>
+    
+    <!-- 性别设置 -->
+    <view class="setting-item">
+      <view class="setting-label">
+        <icon type="gender" size="20" color="#6366f1"/>
+        <text>性别</text>
+      </view>
+      <view class="setting-options">
+        <view class="option {{gender === 'male' ? 'active' : ''}}" 
+              data-gender="male" bindtap="selectGender">
+          <text>男生</text>
+        </view>
+        <view class="option {{gender === 'female' ? 'active' : ''}}" 
+              data-gender="female" bindtap="selectGender">
+          <text>女生</text>
+        </view>
+        <view class="option {{gender === 'other' ? 'active' : ''}}" 
+              data-gender="other" bindtap="selectGender">
+          <text>其他</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 风格偏好 -->
+    <view class="setting-item">
+      <view class="setting-label">
+        <icon type="style" size="20" color="#6366f1"/>
+        <text>风格偏好</text>
+      </view>
+      <view class="setting-options">
+        <view class="option {{stylePreference === '休闲' ? 'active' : ''}}" 
+              data-style="休闲" bindtap="selectStyle">
+          <text>休闲</text>
+        </view>
+        <view class="option {{stylePreference === '正式' ? 'active' : ''}}" 
+              data-style="正式" bindtap="selectStyle">
+          <text>正式</text>
+        </view>
+        <view class="option {{stylePreference === '运动' ? 'active' : ''}}" 
+              data-style="运动" bindtap="selectStyle">
+          <text>运动</text>
+        </view>
+        <view class="option {{stylePreference === '潮流' ? 'active' : ''}}" 
+              data-style="潮流" bindtap="selectStyle">
+          <text>潮流</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="settings-section">
+    <view class="section-title">其他</view>
+    
+    <view class="menu-item" bindtap="clearCache">
+      <view class="menu-label">
+        <icon type="clear" size="20" color="#6366f1"/>
+        <text>清除缓存</text>
+      </view>
+      <icon type="right" size="16" color="#94a3b8"/>
+    </view>
+    
+    <view class="menu-item" bindtap="aboutApp">
+      <view class="menu-label">
+        <icon type="info" size="20" color="#6366f1"/>
+        <text>关于应用</text>
+      </view>
+      <icon type="right" size="16" color="#94a3b8"/>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>AI穿搭助手 v1.0.0</text>
+  </view>
+</view>

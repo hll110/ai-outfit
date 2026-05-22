@@ -1,0 +1,134 @@
+/* pages/profile/profile.wxss */
+.container {
+  padding: 20rpx;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* 用户卡片 */
+.user-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  color: white;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 30rpx rgba(99, 102, 241, 0.3);
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-id {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.user-stats {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+/* 设置区块 */
+.settings-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 30rpx;
+}
+
+/* 设置项 */
+.setting-item {
+  margin-bottom: 40rpx;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-label {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 20rpx;
+}
+
+.setting-label text {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.setting-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.option {
+  padding: 15rpx 30rpx;
+  background: #f1f5f9;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  color: #64748b;
+  transition: all 0.3s;
+}
+
+.option.active {
+  background: #6366f1;
+  color: white;
+}
+
+/* 菜单项 */
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-label {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.menu-label text {
+  font-size: 28rpx;
+  color: #1e293b;
+}
+
+/* 版本信息 */
+.version-info {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+  color: #94a3b8;
+}

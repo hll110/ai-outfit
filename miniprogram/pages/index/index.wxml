@@ -1,0 +1,94 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 天气卡片 -->
+  <view class="weather-card">
+    <view class="weather-header">
+      <view class="location">
+        <icon type="location" size="16" color="#6366f1"/>
+        <text>{{location}}</text>
+      </view>
+      <view class="date">{{currentDate}}</view>
+    </view>
+    
+    <view class="weather-body" wx:if="{{weather}}">
+      <view class="temp">{{weather.temp}}°C</view>
+      <view class="weather-info">
+        <text class="desc">{{weather.description}}</text>
+        <text class="detail">湿度: {{weather.humidity}}% | 风速: {{weather.wind_speed}}m/s</text>
+      </view>
+    </view>
+    
+    <view class="weather-loading" wx:else>
+      <text>获取天气中...</text>
+    </view>
+  </view>
+
+  <!-- 性别选择 -->
+  <view class="section">
+    <view class="section-title">选择性别</view>
+    <view class="gender-options">
+      <view class="gender-item {{gender === 'male' ? 'active' : ''}}" 
+            data-gender="male" bindtap="selectGender">
+        <icon type="male" size="24"/>
+        <text>男生</text>
+      </view>
+      <view class="gender-item {{gender === 'female' ? 'active' : ''}}" 
+            data-gender="female" bindtap="selectGender">
+        <icon type="female" size="24"/>
+        <text>女生</text>
+      </view>
+      <view class="gender-item {{gender === 'other' ? 'active' : ''}}" 
+            data-gender="other" bindtap="selectGender">
+        <icon type="user" size="24"/>
+        <text>其他</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 风格偏好 -->
+  <view class="section">
+    <view class="section-title">风格偏好</view>
+    <view class="style-options">
+      <view class="style-item {{stylePreference === '休闲' ? 'active' : ''}}" 
+            data-style="休闲" bindtap="selectStyle">
+        <text>休闲</text>
+      </view>
+      <view class="style-item {{stylePreference === '正式' ? 'active' : ''}}" 
+            data-style="正式" bindtap="selectStyle">
+        <text>正式</text>
+      </view>
+      <view class="style-item {{stylePreference === '运动' ? 'active' : ''}}" 
+            data-style="运动" bindtap="selectStyle">
+        <text>运动</text>
+      </view>
+      <view class="style-item {{stylePreference === '潮流' ? 'active' : ''}}" 
+            data-style="潮流" bindtap="selectStyle">
+        <text>潮流</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="generate-section">
+    <button class="generate-btn" bindtap="generateOutfit" disabled="{{isGenerating}}">
+      <icon type="magic" size="20" color="#fff"/>
+      <text>{{isGenerating ? '生成中...' : 'AI智能搭配'}}</text>
+    </button>
+    
+    <view class="tip">
+      <text>提示：请先在"衣柜"中添加衣物</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToWardrobe">
+      <icon type="clothes" size="24" color="#6366f1"/>
+      <text>管理衣柜</text>
+    </view>
+    <view class="action-item">
+      <icon type="history" size="24" color="#6366f1"/>
+      <text>搭配历史</text>
+    </view>
+  </view>
+</view>

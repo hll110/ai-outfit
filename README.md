@@ -4,6 +4,7 @@
 
 ## 功能特点
 
+### 核心功能
 - 🔐 **用户系统**: 注册登录，个人数据持久化
 - 🌤️ **天气感知**: 自动获取位置和天气信息
 - 👗 **智能搭配**: AI根据天气、场合、风格自动推荐穿搭
@@ -12,6 +13,12 @@
 - 🎨 **风格偏好**: 支持多种风格选择
 - 📊 **数据统计**: 穿搭历史、评分反馈
 - 📱 **响应式设计**: 适配各种手机屏幕
+
+### 新增功能
+- 🤖 **衣物智能识别**: AI自动识别衣物类型、颜色、材质、风格
+- 🎨 **更多风格支持**: 休闲、正式、运动、潮流、复古、街头、简约、文艺
+- 📤 **社交分享功能**: 支持微信、微博、QQ分享
+- 🛒 **购物链接推荐**: 淘宝、京东、拼多多购物链接
 
 ## 技术栈
 
@@ -25,7 +32,7 @@
 - SQLAlchemy ORM
 - SQLite数据库
 - JWT认证
-- OpenAI API（图像生成）
+- OpenAI API（图像生成+衣物识别）
 - OpenWeatherMap API（天气）
 - Geopy（地理位置）
 
@@ -36,10 +43,11 @@ ai-outfit/
 ├── miniprogram/              # 小程序前端
 │   ├── pages/
 │   │   ├── login/           # 登录注册
-│   │   ├── index/           # 首页
-│   │   ├── wardrobe/        # 衣柜页面
-│   │   ├── result/          # 结果页面
-│   │   └── profile/         # 个人中心
+│   │   ├── index/           # 首页（天气、场合、风格选择）
+│   │   ├── wardrobe/        # 衣柜页面（AI识别、购物链接）
+│   │   ├── result/          # 结果页面（分享、购物推荐）
+│   │   ├── profile/         # 个人中心
+│   │   └── webview/         # 网页浏览（购物链接）
 │   ├── utils/               # 工具函数
 │   ├── images/              # 图片资源
 │   ├── app.js               # 小程序入口
@@ -51,6 +59,7 @@ ai-outfit/
 │   ├── uploads/             # 上传文件目录
 │   └── static/              # 静态文件
 ├── start.sh                  # 启动脚本
+├── test.sh                   # 测试脚本
 ├── upload.sh                 # 自动上传脚本
 ├── project.config.json       # 项目配置
 ├── package.json              # 项目信息
@@ -68,6 +77,9 @@ cd ai-outfit
 
 # 启动后端服务
 ./start.sh
+
+# 运行测试
+./test.sh
 ```
 
 ### 2. 小程序开发
@@ -88,7 +100,7 @@ cd ai-outfit
 - `PUT /api/auth/profile` - 更新用户资料
 
 ### 衣物管理
-- `POST /api/clothes` - 上传衣物图片
+- `POST /api/clothes` - 上传衣物图片（AI自动识别）
 - `GET /api/clothes` - 获取用户衣物列表
 - `PUT /api/clothes/<id>` - 更新衣物信息
 - `DELETE /api/clothes/<id>` - 删除衣物
@@ -97,6 +109,14 @@ cd ai-outfit
 - `POST /api/generate_outfit` - 生成穿搭建议
 - `GET /api/outfits` - 获取穿搭历史
 - `POST /api/outfits/<id>/rate` - 为穿搭评分
+- `POST /api/outfits/<id>/share` - 分享穿搭
+
+### 风格管理
+- `GET /api/styles` - 获取所有风格
+- `POST /api/styles` - 创建新风格
+
+### 购物链接
+- `GET /api/shopping-links` - 获取购物链接推荐
 
 ### 天气查询
 - `GET /api/weather?lat=<lat>&lon=<lon>` - 获取天气信息
@@ -112,8 +132,9 @@ cd ai-outfit
 - email: 邮箱
 - password_hash: 密码哈希
 - gender: 性别
-- style_preference: 风格偏好
+- style_preference: 风格偏好（JSON）
 - avatar: 头像
+- bio: 个人简介
 - created_at: 创建时间
 
 ### ClothingItem（衣物）
@@ -122,12 +143,21 @@ cd ai-outfit
 - category: 类别（top/bottom/shoes/accessory）
 - subcategory: 子类别
 - color: 颜色
+- color_hex: 颜色代码
 - style: 风格
 - brand: 品牌
 - season: 季节
+- material: 材质
+- pattern: 图案
 - image_path: 图片路径
 - tags: 标签（JSON）
 - favorite: 收藏
+- wear_count: 穿搭次数
+- last_worn: 上次穿搭时间
+- purchase_price: 购买价格
+- purchase_date: 购买日期
+- shopping_link: 购物链接
+- ai_recognition: AI识别结果（JSON）
 - created_at: 创建时间
 
 ### Outfit（穿搭）
@@ -139,11 +169,31 @@ cd ai-outfit
 - weather_wind: 风速
 - location: 位置
 - occasion: 场合
+- style: 风格
 - items: 衣物ID列表（JSON）
 - ai_suggestion: AI建议
 - generated_image: 生成图片路径
 - rating: 评分
 - feedback: 反馈
+- is_public: 是否公开分享
+- created_at: 创建时间
+
+### Style（风格）
+- id: 风格ID
+- name: 风格名称
+- description: 风格描述
+- icon: 图标
+- color_palette: 配色方案（JSON）
+- keywords: 关键词（JSON）
+- created_at: 创建时间
+
+### Share（分享）
+- id: 分享ID
+- user_id: 用户ID
+- outfit_id: 穿搭ID
+- platform: 分享平台
+- share_url: 分享链接
+- share_count: 分享次数
 - created_at: 创建时间
 
 ## 环境变量
@@ -152,7 +202,7 @@ cd ai-outfit
 # 天气API
 OPENWEATHER_API_KEY=your_openweather_api_key
 
-# AI图像生成
+# AI图像生成和识别
 OPENAI_API_KEY=your_openai_api_key
 
 # 数据库
@@ -169,18 +219,23 @@ SECRET_KEY=your_secret_key
 - 2026-05-22: 完成后端API开发
 - 2026-05-22: 添加用户认证功能
 - 2026-05-22: 添加数据持久化
+- 2026-05-22: 实现衣物智能识别
+- 2026-05-22: 添加更多风格支持
+- 2026-05-22: 实现社交分享功能
+- 2026-05-22: 添加购物链接推荐
 
 ## 待办功能
 
 - [x] 用户登录注册
-- [x] 衣物智能管理
-- [x] 天气感知
-- [x] AI穿搭生成
-- [x] 数据持久化
-- [ ] 衣物智能识别
-- [ ] 更多风格支持
-- [ ] 社交分享功能
-- [ ] 购物链接推荐
+- [x] 衣物智能识别
+- [x] 更多风格支持
+- [x] 社交分享功能
+- [x] 购物链接推荐
+- [ ] 衣物智能管理
+- [ ] 天气感知
+- [ ] AI穿搭生成
+- [ ] 数据持久化
+- [ ] 统计分析
 
 ## 自动上传
 
@@ -192,6 +247,13 @@ SECRET_KEY=your_secret_key
 git add .
 git commit -m "提交信息"
 git push origin master
+```
+
+## 测试
+
+```bash
+# 运行测试脚本
+./test.sh
 ```
 
 ## 许可证

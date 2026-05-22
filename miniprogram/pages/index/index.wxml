@@ -45,25 +45,34 @@
     </view>
   </view>
 
-  <!-- 风格偏好 -->
+  <!-- 场合选择 -->
   <view class="section">
-    <view class="section-title">风格偏好</view>
-    <view class="style-options">
-      <view class="style-item {{stylePreference === '休闲' ? 'active' : ''}}" 
-            data-style="休闲" bindtap="selectStyle">
-        <text>休闲</text>
+    <view class="section-title">选择场合</view>
+    <scroll-view scroll-x class="occasion-scroll">
+      <view class="occasion-list">
+        <view class="occasion-item {{occasion === item ? 'active' : ''}}" 
+              wx:for="{{occasions}}" 
+              wx:key="*this"
+              data-occasion="{{item}}" 
+              bindtap="selectOccasion">
+          <text>{{item}}</text>
+        </view>
       </view>
-      <view class="style-item {{stylePreference === '正式' ? 'active' : ''}}" 
-            data-style="正式" bindtap="selectStyle">
-        <text>正式</text>
-      </view>
-      <view class="style-item {{stylePreference === '运动' ? 'active' : ''}}" 
-            data-style="运动" bindtap="selectStyle">
-        <text>运动</text>
-      </view>
-      <view class="style-item {{stylePreference === '潮流' ? 'active' : ''}}" 
-            data-style="潮流" bindtap="selectStyle">
-        <text>潮流</text>
+    </scroll-view>
+  </view>
+
+  <!-- 风格选择 -->
+  <view class="section">
+    <view class="section-title">选择风格</view>
+    <view class="style-grid">
+      <view class="style-item {{style === item.name ? 'active' : ''}}" 
+            wx:for="{{styles}}" 
+            wx:key="name"
+            data-style="{{item.name}}" 
+            bindtap="selectStyle">
+        <view class="style-icon">{{item.icon}}</view>
+        <view class="style-name">{{item.name}}</view>
+        <view class="style-desc">{{item.description}}</view>
       </view>
     </view>
   </view>

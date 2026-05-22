@@ -16,7 +16,7 @@
           <icon type="download" size="20" color="#6366f1"/>
           <text>保存图片</text>
         </view>
-        <view class="action-btn" bindtap="shareOutfit">
+        <view class="action-btn" bindtap="showShare">
           <icon type="share" size="20" color="#6366f1"/>
           <text>分享</text>
         </view>
@@ -40,20 +40,55 @@
       </view>
     </view>
 
+    <!-- 搭配信息 -->
+    <view class="info-section">
+      <view class="info-item">
+        <text class="info-label">场合</text>
+        <text class="info-value">{{outfit.occasion}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">风格</text>
+        <text class="info-value">{{outfit.style}}</text>
+      </view>
+    </view>
+
     <!-- 搭配单品 -->
     <view class="items-section">
       <view class="section-title">搭配单品</view>
       <view class="items-list">
-        <view class="item-card" wx:for="{{outfit.selected_items}}" wx:key="category">
-          <view class="item-icon">
-            <text wx:if="{{item.category === 'top'}}">👕</text>
-            <text wx:elif="{{item.category === 'bottom'}}">👖</text>
-            <text wx:elif="{{item.category === 'shoes'}}">👟</text>
-            <text wx:else>🧢</text>
+        <view class="item-card" wx:for="{{outfit.selected_items}}" wx:key="id">
+          <view class="item-image">
+            <image src="{{item.image_path}}" mode="aspectFill"/>
           </view>
           <view class="item-info">
-            <text class="item-name">{{item.subcategory}}</text>
-            <text class="item-color">{{item.color}}</text>
+            <view class="item-name">{{item.subcategory}}</view>
+            <view class="item-details">
+              <text class="item-color" style="color: {{item.color_hex}}">{{item.color}}</text>
+              <text class="item-brand">{{item.brand}}</text>
+              <text class="item-style">{{item.style}}</text>
+            </view>
+          </view>
+          <view class="item-actions">
+            <button class="shopping-btn" data-url="{{item.shopping_link}}" bindtap="goToShopping">
+              <icon type="cart" size="16" color="#6366f1"/>
+              <text>购买</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 购物推荐 -->
+    <view class="shopping-section" wx:if="{{outfit.shopping_links && outfit.shopping_links.length > 0}}">
+      <view class="section-title">购物推荐</view>
+      <view class="shopping-links">
+        <view class="shopping-item" wx:for="{{outfit.shopping_links}}" wx:key="item_id">
+          <view class="shopping-name">{{item.item_name}}</view>
+          <view class="shopping-platforms">
+            <view class="platform-item" wx:for="{{item.links}}" wx:for-item="link" wx:key="platform" data-url="{{link.url}}" bindtap="goToShopping">
+              <text class="platform-name">{{link.platform}}</text>
+              <text class="platform-price">{{link.price}}元</text>
+            </view>
           </view>
         </view>
       </view>
@@ -76,6 +111,52 @@
       <button class="back-btn" bindtap="goBack">
         <text>返回首页</text>
       </button>
+    </view>
+  </view>
+
+  <!-- 分享弹窗 -->
+  <view class="modal" wx:if="{{showShareModal}}">
+    <view class="modal-mask" bindtap="hideShare"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">分享穿搭</text>
+        <icon type="close" size="20" bindtap="hideShare"/>
+      </view>
+      
+      <view class="modal-body">
+        <view class="share-preview">
+          <image src="{{shareContent.image}}" mode="aspectFit" class="share-image"/>
+          <text class="share-title">{{shareContent.title}}</text>
+          <text class="share-desc">{{shareContent.description}}</text>
+        </view>
+        
+        <view class="share-options">
+          <view class="share-item" bindtap="shareToWechat">
+            <view class="share-icon wechat">
+              <icon type="wechat" size="30" color="#fff"/>
+            </view>
+            <text>微信</text>
+          </view>
+          <view class="share-item" bindtap="shareToWeibo">
+            <view class="share-icon weibo">
+              <icon type="weibo" size="30" color="#fff"/>
+            </view>
+            <text>微博</text>
+          </view>
+          <view class="share-item" bindtap="shareToQQ">
+            <view class="share-icon qq">
+              <icon type="qq" size="30" color="#fff"/>
+            </view>
+            <text>QQ</text>
+          </view>
+          <view class="share-item" bindtap="copyLink">
+            <view class="share-icon link">
+              <icon type="link" size="30" color="#fff"/>
+            </view>
+            <text>复制链接</text>
+          </view>
+        </view>
+      </view>
     </view>
   </view>
 </view>

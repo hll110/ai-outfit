@@ -8,8 +8,21 @@ Page({
     userId: '',
     gender: '',
     stylePreference: '休闲',
+    occasion: '日常',
+    style: '休闲',
     isGenerating: false,
-    outfitResult: null
+    outfitResult: null,
+    styles: [
+      { name: '休闲', icon: '👕', description: '舒适随意' },
+      { name: '正式', icon: '👔', description: '专业得体' },
+      { name: '运动', icon: '👟', description: '活力动感' },
+      { name: '潮流', icon: '🕶️', description: '时尚个性' },
+      { name: '复古', icon: '🎩', description: '经典怀旧' },
+      { name: '街头', icon: '🧢', description: '个性自由' },
+      { name: '简约', icon: '✨', description: '简洁干净' },
+      { name: '文艺', icon: '📚', description: '清新自然' }
+    ],
+    occasions: ['日常', '工作', '运动', '约会', '正式场合']
   },
 
   onLoad: function () {
@@ -49,20 +62,27 @@ Page({
     
     // 保存用户信息
     app.request({
-      url: '/user',
-      method: 'POST',
+      url: '/auth/profile',
+      method: 'PUT',
       data: {
-        gender: gender,
-        style_preference: this.data.stylePreference
+        gender: gender
       }
     }).then(res => {
-      wx.setStorageSync('userInfo', res);
+      wx.showToast({
+        title: '保存成功',
+        icon: 'success'
+      });
     });
   },
 
   selectStyle: function (e) {
     const style = e.currentTarget.dataset.style;
-    this.setData({ stylePreference: style });
+    this.setData({ style: style });
+  },
+
+  selectOccasion: function (e) {
+    const occasion = e.currentTarget.dataset.occasion;
+    this.setData({ occasion: occasion });
   },
 
   generateOutfit: function () {
@@ -84,9 +104,10 @@ Page({
       url: '/generate_outfit',
       method: 'POST',
       data: {
-        user_id: that.data.userId,
         lat: latitude,
-        lon: longitude
+        lon: longitude,
+        occasion: that.data.occasion,
+        style: that.data.style
       }
     }).then(res => {
       that.setData({
